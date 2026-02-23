@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+</head>
+<body>
+<h2>Login</h2>
+
+<h3>ลูกค้า</h3>
+<input id="tableNo" placeholder="หมายเลขโต๊ะ">
+<button onclick="loginCustomer()">เข้า</button>
+
+<h3>พนักงาน/เจ้าของ</h3>
+<input id="username" placeholder="user">
+<input id="password" type="password" placeholder="pass">
+<button onclick="loginStaff()">เข้า</button>
+
+<script>
+function loginCustomer() {
+    const table = document.getElementById('tableNo').value;
+    sessionStorage.setItem('table', table);
+    sessionStorage.setItem('role', 'customer');
+    location.href = 'customer.html';
+}
+
+function loginStaff() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+
+    if (u==='staff01' && p==='password123') {
+        sessionStorage.setItem('role','staff');
+        location.href='staff.html';
+    } else if (u==='admin_return' && p==='owner999') {
+        sessionStorage.setItem('role','owner');
+        location.href='owner.html';
+    } else alert('ผิด');
+}
+</script>
+</body>
+</html>

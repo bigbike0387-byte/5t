@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="storage.js"></script>
+</head>
+<body>
+
+<h2>ครัว</h2>
+<div id="list"></div>
+
+<script>
+if(sessionStorage.getItem('role')!=='staff') location.href='login.html';
+
+function load(){
+    const orders = getData('orders').filter(o=>!o.paid);
+    document.getElementById('list').innerHTML = orders.map(o=>`
+        <div>
+        โต๊ะ ${o.table} ${o.items[0].name} (${o.status})
+        <button onclick="set('${o.id}','cooking')">ทำ</button>
+        <button onclick="set('${o.id}','served')">เสิร์ฟ</button>
+        </div>
+    `).join('');
+}
+
+function set(id,s){
+    let o = getData('orders');
+    const i = o.findIndex(x=>x.id==id);
+    if(i!=-1){ o[i].status=s; setData('orders',o); }
+}
+
+load();
+window.addEventListener('storage',load);
+setInterval(load,2000);
+</script>
+
+</body>
+</html>

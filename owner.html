@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="storage.js"></script>
+</head>
+<body>
+
+<h2>Owner</h2>
+<div id="sum"></div>
+
+<script>
+if(sessionStorage.getItem('role')!=='owner') location.href='login.html';
+
+function load(){
+    const orders = getData('orders').filter(o=>o.paid);
+    let total=0;
+    orders.forEach(o=> total+=o.items[0].price);
+    document.getElementById('sum').innerText = "ยอดรวม "+total;
+}
+
+load();
+window.addEventListener('storage',load);
+setInterval(load,2000);
+</script>
+
+</body>
+</html>

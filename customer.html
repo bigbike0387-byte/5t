@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="storage.js"></script>
+</head>
+<body>
+
+<h2>ลูกค้า โต๊ะ <span id="t"></span></h2>
+
+<div id="menus"></div>
+<hr>
+<h3>ออเดอร์</h3>
+<div id="orders"></div>
+
+<script>
+const table = sessionStorage.getItem('table');
+if (!table) location.href='login.html';
+document.getElementById('t').innerText = table;
+
+function renderMenus(){
+    const m = getData('menus');
+    document.getElementById('menus').innerHTML = m.map(x=>`
+        <div>
+        ${x.name} ${x.price}
+        <button onclick="order('${x.id}','${x.name}',${x.price})">สั่ง</button>
+        </div>
+    `).join('');
+}
+
+function order(id,name,price){
+    const orders = getData('orders');
+    orders.push({
+        id:'ORD'+Date.now(),
+        table:table,
+        items:[{name,price}],
+        status:'waiting',
+        paid:false,
+        createdAt:Date.now()
+    });
+    setData('orders',orders);
+}
+
+function load(){
+    const orders = getData('orders').filter(o=>o.table==table && !o.paid);
+    document.getElementById('orders').innerHTML = orders.map(o=>`
+        <div>
+        ${o.items[0].name} (${o.status})
+        </div>
+    `).join('');
+}
+
+renderMenus();
+load();
+window.addEventListener('storage',load);
+setInterval(load,2000);
+</script>
+
+</body>
+</html>
